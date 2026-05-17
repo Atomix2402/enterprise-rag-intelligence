@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "user_id": "alice.hr",
+      "name": "Alice Chen",
+      "department": "hr",
+      "roles": [
+        "hr_analyst",
+        "employee"
+      ],
+      "clearance": "confidential"
+    },
+    {
+      "user_id": "bob.finance",
+      "name": "Bob Martinez",
+      "department": "finance",
+      "roles": [
+        "finance_analyst",
+        "employee"
+      ],
+      "clearance": "confidential"
+    },
+    {
+      "user_id": "carol.security",
+      "name": "Carol Singh",
+      "department": "security",
+      "roles": [
+        "security_analyst",
+        "employee"
+      ],
+      "clearance": "restricted"
+    },
+    {
+      "user_id": "dave.ops",
+      "name": "Dave Okonkwo",
+      "department": "operations",
+      "roles": [
+        "employee"
+      ],
+      "clearance": "internal"
+    },
+    {
+      "user_id": "eve.exec",
+      "name": "Eve Nakamura",
+      "department": "executive",
+      "roles": [
+        "executive",
+        "employee"
+      ],
+      "clearance": "restricted"
+    }
+  ]
+}

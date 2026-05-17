@@ -1,0 +1,74 @@
+{
+  "documents/hr_handbook.md": {
+    "department": "hr",
+    "allowed_roles": [
+      "hr_analyst",
+      "executive",
+      "employee"
+    ],
+    "source_type": "compliance"
+  },
+  "documents/security_policy.md": {
+    "department": "security",
+    "allowed_roles": [
+      "security_analyst",
+      "executive"
+    ],
+    "source_type": "compliance"
+  },
+  "reports/q3_ops_review.md": {
+    "department": "operations",
+    "allowed_roles": [
+      "employee",
+      "executive",
+      "finance_analyst"
+    ],
+    "source_type": "report"
+  },
+  "reports/merger_brief_restricted.md": {
+    "department": "executive",
+    "allowed_roles": [
+      "executive"
+    ],
+    "source_type": "report"
+  },
+  "csv/revenue_q3.csv": {
+    "department": "finance",
+    "allowed_roles": [
+      "finance_analyst",
+      "executive"
+    ],
+    "source_type": "operational"
+  },
+  "csv/employee_headcount.csv": {
+    "department": "hr",
+    "allowed_roles": [
+      "hr_analyst",
+      "executive"
+    ],
+    "source_type": "csv"
+  },
+  "json/security_alerts.json": {
+    "department": "security",
+    "allowed_roles": [
+      "security_analyst",
+      "executive"
+    ]
+  },
+  "json/audit_trail.json": {
+    "department": "compliance",
+    "allowed_roles": [
+      "security_analyst",
+      "executive",
+      "finance_analyst"
+    ]
+  },
+  "db/enterprise.db": {
+    "department": "operations",
+    "allowed_roles": [
+      "employee",
+      "finance_analyst",
+      "executive"
+    ]
+  }
+}

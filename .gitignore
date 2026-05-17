@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local configuration and generated storage
+.env
+storage/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Archives and submission packages
+*.zip
+*SimplifyAI*
+*Simplify AI*
+
+# Personal/private prep notes
+docs/INTERVIEW_GUIDE.html
+docs/*INTERVIEW*GUIDE*
+*Interview*Guide*.pdf
+*INTERVIEW*GUIDE*.pdf

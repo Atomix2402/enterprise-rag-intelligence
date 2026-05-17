@@ -1,0 +1,97 @@
+Project Title: Enterprise RAG Intelligence
+
+This project is a secure Retrieval-Augmented Generation (RAG) system for enterprise data. The main idea is to let users ask natural-language questions across different company data sources, while still making sure that users only see information they are allowed to access.
+
+What I Built
+
+I built an end-to-end RAG pipeline that can ingest multiple types of enterprise data, search across them, and generate grounded answers with citations. The system supports files such as CSV data, JSON logs, SQLite database content, Markdown reports, and policy documents. After ingestion, the content is split into searchable chunks and indexed using both semantic search and keyword search.
+
+The project also includes role-based access control (RBAC). Different demo users belong to different departments such as HR, Finance, Security, Operations, and Executive. The system checks the user's role, department, and clearance level before returning any information. Restricted documents, such as executive merger details, are only available to authorized users.
+
+Key Features
+
+1. Multi-format data ingestion
+   The project loads data from CSV, JSON, SQLite, Markdown, and report files. This simulates real enterprise data stored in different silos.
+
+2. Hybrid retrieval
+   I used a combination of vector search and BM25 keyword search. The results are merged using Reciprocal Rank Fusion so the system can handle both meaning-based questions and exact keyword matches.
+
+3. Query routing
+   The system routes each question to the most relevant data silo, such as HR, Finance, Security, or Operations. This improves retrieval accuracy and avoids searching unnecessary sources.
+
+4. Role-Based Access Control
+   RBAC is enforced during retrieval and again after retrieval. This prevents unauthorized users from seeing confidential or restricted information.
+
+5. Grounded answers with citations
+   Answers are generated only from retrieved context, and the response includes citations so the user can see where the answer came from.
+
+6. Sensitive query protection
+   The system blocks unsafe or sensitive queries, such as requests for passwords, SSNs, or private credentials.
+
+7. API and CLI support
+   The project can be used through a command-line interface and also exposes a FastAPI backend with endpoints such as /query, /ingest, and /health.
+
+8. Evaluation
+   I added golden test queries to check important cases such as correct retrieval, RBAC denial, executive access, and sensitive query blocking.
+
+Technology Used
+
+- Python
+- FastAPI
+- Pydantic
+- ChromaDB
+- Sentence Transformers / BGE embeddings
+- BM25 retrieval
+- Cross-encoder reranking
+- Docker and Docker Compose
+- Pytest
+
+Basic Workflow
+
+1. Synthetic enterprise data is generated.
+2. The data is loaded and converted into document chunks.
+3. Chunks are indexed in a vector store and BM25 index.
+4. A user asks a question.
+5. The system checks the user's access permissions.
+6. The query is routed to the correct data area.
+7. Relevant chunks are retrieved using hybrid search.
+8. Results are filtered again using RBAC.
+9. The system generates a grounded answer with citations and a retrieval trace.
+
+Demo Users
+
+- alice.hr: HR user who can access HR-related data.
+- bob.finance: Finance user who can access finance and audit data.
+- carol.security: Security user who can access security alerts and policies.
+- dave.ops: Operations user who can access operations reports.
+- eve.exec: Executive user who can access all data, including restricted executive documents.
+
+How to Run
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Generate synthetic data:
+
+python scripts/generate_synthetic_data.py
+
+Ingest the data:
+
+python scripts/cli.py ingest
+
+Ask a question:
+
+python scripts/cli.py ask "What was Q3 API latency?" --user dave.ops
+
+Run the API:
+
+python scripts/cli.py serve
+
+Run evaluation:
+
+python scripts/eval.py
+
+Conclusion
+
+This project demonstrates how an enterprise AI assistant can be built with security, explainability, and reliability in mind. Instead of simply connecting an LLM to documents, the system adds routing, hybrid retrieval, access control, citations, and evaluation. The result is a more trustworthy RAG system that is closer to what a real organization would need for internal knowledge search.

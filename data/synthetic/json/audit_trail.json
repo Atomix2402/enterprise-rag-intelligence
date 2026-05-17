@@ -1,0 +1,15 @@
+{
+  "events": [
+    {
+      "event": "policy_ack",
+      "user": "alice.hr",
+      "document": "GDPR-2025",
+      "status": "completed"
+    },
+    {
+      "event": "access_review",
+      "system": "SAP",
+      "finding": "3 stale privileged accounts"
+    }
+  ]
+}

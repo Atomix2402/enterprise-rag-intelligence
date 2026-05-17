@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise RAG Intelligence — Executive Summary</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 11pt;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #164e63 100%);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(90deg, #fff 0%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .tagline {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .badge {
+      background: rgba(59,130,246,0.2);
+      border: 1px solid rgba(59,130,246,0.4);
+      color: #93c5fd;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .meta-row strong { color: var(--text); }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .card h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent2);
+      margin-bottom: 0.65rem;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card ul { margin-left: 1.1rem; margin-top: 0.4rem; }
+    .card li { margin-bottom: 0.25rem; }
+
+    /* Pipeline */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.75rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+
+    .pipe-step {
+      background: var(--surface2);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .pipe-arrow { color: var(--accent); font-weight: 700; }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .ok { color: var(--success); font-weight: 600; }
+    .no { color: #f87171; font-weight: 600; }
+    .blk { color: var(--warn); font-weight: 600; }
+
+    /* Tech stack */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 600px) {
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .tech-item {
+      background: var(--surface2);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .tech-item .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tech-item .value {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 0.15rem;
+    }
+
+    /* Enterprise readiness */
+    .align-table td:first-child {
+      font-weight: 600;
+      color: #e2e8f0;
+      width: 38%;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(6,182,212,0.12));
+      border-radius: 12px;
+      border: 1px dashed var(--accent);
+      margin-top: 1.5rem;
+    }
+
+    .cta code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: var(--bg);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--accent2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer em {
+      color: var(--accent2);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; color: #111; font-size: 10pt; }
+      .page { padding: 0.5in; max-width: 100%; }
+      .hero {
+        background: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero h1 { -webkit-text-fill-color: #fff; color: #fff; }
+      .card { background: #f8fafc; border-color: #e2e8f0; break-inside: avoid; }
+      .card p, .card li { color: #475569; }
+      .card h3 { color: #0f172a; }
+      .pipe-step { background: #e2e8f0; color: #0f172a; }
+      .badge { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+      .tech-item { background: #f1f5f9; }
+      .tech-item .value { color: #0f172a; }
+      .cta { border-color: #3b82f6; background: #eff6ff; }
+      .cta code { background: #e2e8f0; color: #0369a1; }
+      .no-print { display: none !important; }
+    }
+
+    .print-hint {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+      border: none;
+      font-family: inherit;
+    }
+
+    .print-hint:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Enterprise RAG Intelligence</h1>
+      <p class="tagline">Secure multi-silo knowledge assistant for the modern enterprise</p>
+      <div class="badges">
+        <span class="badge">Hybrid Retrieval</span>
+        <span class="badge">Strict RBAC</span>
+        <span class="badge">Grounded Answers</span>
+        <span class="badge">Production API</span>
+      </div>
+      <div class="meta-row">
+        <span><strong>Category:</strong> Enterprise AI / Secure RAG</span>
+        <span><strong>Stack:</strong> Python · ChromaDB · FastAPI</span>
+        <span><strong>Training:</strong> None required</span>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Problem</h2>
+        <h3>Fragmented enterprise knowledge</h3>
+        <p>Critical data spans PDFs, databases, JSON logs, and compliance systems. Employees need unified natural-language access without unauthorized exposure.</p>
+      </section>
+      <section class="card">
+        <h2>Solution</h2>
+        <h3>Production RAG with security built in</h3>
+        <p>Ingest heterogeneous sources, route by intent, retrieve with hybrid search, enforce RBAC, and return auditable answers with citations and traces.</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <h2>Pipeline</h2>
+      <div class="pipeline">
+        <span class="pipe-step">Question</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">RBAC</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">Router</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">BGE + BM25</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">Rerank</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">Answer + Citations</span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Enterprise AI readiness</h2>
+        <table class="align-table">
+          <tr><td>Workflow-ready AI</td><td>Modular API exposed through CLI and REST API</td></tr>
+          <tr><td>Enterprise trust</td><td>Dual RBAC, query blocking, faithfulness</td></tr>
+          <tr><td>Integrations</td><td>REST API, multi-silo routing</td></tr>
+          <tr><td>Human–AI</td><td>Citations, confidence, audit trace</td></tr>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Quality metrics</h2>
+        <ul>
+          <li><strong style="color:#fff">7/7</strong> golden-set eval cases</li>
+          <li>Faithfulness score (answer ↔ sources)</li>
+          <li>Retrieval trace: intent, hits, latency</li>
+          <li>Corrective query rewrite pass</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <h2>RBAC demonstration</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Merger valuation</th>
+            <th>API latency</th>
+            <th>SSN query</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>dave.ops</code></td>
+            <td class="no">Denied</td>
+            <td class="ok">Allowed</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>eve.exec</code></td>
+            <td class="ok">Allowed</td>
+            <td class="ok">Allowed</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>alice.hr</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td class="blk">Blocked</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <h2>Technology stack</h2>
+      <div class="tech-grid">
+        <div class="tech-item"><div class="label">Embeddings</div><div class="value">BGE-small-en</div></div>
+        <div class="tech-item"><div class="label">Vector DB</div><div class="value">ChromaDB</div></div>
+        <div class="tech-item"><div class="label">Lexical</div><div class="value">BM25 + RRF</div></div>
+        <div class="tech-item"><div class="label">Rerank</div><div class="value">Cross-Encoder</div></div>
+        <div class="tech-item"><div class="label">API</div><div class="value">FastAPI</div></div>
+        <div class="tech-item"><div class="label">Deploy</div><div class="value">Docker</div></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <strong>Quick start</strong><br />
+      <code>pip install -r requirements.txt && python scripts/cli.py ingest --reset && bash scripts/demo.sh</code>
+    </section>
+
+    <p class="footer">
+      <em>Secure retrieval first. Generation second. Audit always.</em><br />
+      enterprise-rag v1.0.0 · Full docs: docs/DOCUMENTATION.md
+    </p>
+  </div>
+
+  <button class="print-hint no-print" onclick="window.print()">Save as PDF</button>
+</body>
+</html>

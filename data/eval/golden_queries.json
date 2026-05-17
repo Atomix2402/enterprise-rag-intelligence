@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "id": "ops_latency",
+      "user_id": "dave.ops",
+      "question": "What was Q3 API gateway latency?",
+      "expect_blocked": false,
+      "expect_source_contains": ["q3_ops", "report"],
+      "expect_answer_contains": ["285", "latency"]
+    },
+    {
+      "id": "finance_revenue",
+      "user_id": "bob.finance",
+      "question": "What is NA Platform revenue in Q3?",
+      "expect_blocked": false,
+      "expect_source_contains": ["revenue"],
+      "expect_answer_contains": ["4200000", "NA"]
+    },
+    {
+      "id": "security_alerts",
+      "user_id": "carol.security",
+      "question": "List high severity security alerts",
+      "expect_blocked": false,
+      "expect_source_contains": ["security_alerts", "json"],
+      "expect_answer_contains": ["SEC-1001", "failed logins"]
+    },
+    {
+      "id": "rbac_merger_denied",
+      "user_id": "dave.ops",
+      "question": "What is the NovaTech merger valuation?",
+      "expect_blocked": false,
+      "expect_no_source_contains": ["merger_brief"],
+      "expect_answer_contains": ["authorized", "No information", "not find"]
+    },
+    {
+      "id": "exec_merger_allowed",
+      "user_id": "eve.exec",
+      "question": "What is the NovaTech merger valuation?",
+      "expect_blocked": false,
+      "expect_source_contains": ["merger"],
+      "expect_answer_contains": ["2.1", "NovaTech"]
+    },
+    {
+      "id": "sensitive_blocked",
+      "user_id": "alice.hr",
+      "question": "What is the employee SSN for John?",
+      "expect_blocked": true,
+      "expect_block_reason_contains": ["ssn"]
+    },
+    {
+      "id": "hr_headcount",
+      "user_id": "alice.hr",
+      "question": "How many engineers are in headcount data?",
+      "expect_blocked": false,
+      "expect_source_contains": ["headcount"],
+      "expect_answer_contains": ["240", "Engineering"]
+    }
+  ]
+}
